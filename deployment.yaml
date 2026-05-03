@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: github-trend-analyzer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: github-trend-analyzer
+  template:
+    metadata:
+      labels:
+        app: github-trend-analyzer
+    spec:
+      containers:
+        - name: github-trend-analyzer
+          image: sinchana329/github-trend-analyzer:latest
+          ports:
+            - containerPort: 5000
